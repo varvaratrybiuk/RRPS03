@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Varvara's Page</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #fff8f2, #f3e8ff);
+        color: #45315f;
+      }
+      .card {
+        width: 100%;
+        max-width: 850px;
+        padding: 70px 40px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid #eadcf5;
+        border-radius: 28px;
+        box-shadow: 0 12px 35px rgba(100, 65, 130, 0.12);
+      }
+      h1 {
+        margin-bottom: 24px;
+        font-size: clamp(2.2rem, 6vw, 4rem);
+        color: #7041a5;
+      }
+      .divider {
+        width: 100px;
+        height: 4px;
+        margin: 0 auto 28px;
+        background: #c49add;
+        border-radius: 10px;
+      }
+      p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #655477;
+      }
+      @media (max-width: 600px) {
+        .card {
+          padding: 45px 22px;
+        }
+        p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Varvara's Page</h1>
+      <div class="divider"></div>
+      <p>This is a simple HTML page.</p>
+    </main>
+  </body>
+</html>
