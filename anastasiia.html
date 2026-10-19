@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лупашина Анастасія - ІПЗм-26-1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 85% 20%, #ffe0ec 0%, transparent 40%),
+            radial-gradient(circle at 15% 85%, #f3e8ff 0%, transparent 45%),
+            linear-gradient(135deg, #fff8fb 0%, #fff0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 192, 215, 0.4);
+            box-shadow: 0 20px 50px rgb(200 56 121 / 0.12),
+            0 4px 15px rgb(182 67 133 / 0.08);
+            border-radius: 32px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 60px rgb(224 51 127 / 0.18),
+            0 6px 20px rgb(172 57 152 / 0.1);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        .animate-glow {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        .btn-blush {
+            background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.3);
+        }
+
+        .btn-blush:hover {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(219, 39, 119, 0.4);
+        }
+    </style>
+</head>
+<body class="text-[#583649]">
+
+<div class="absolute top-10 left-10 w-72 h-72 bg-pink-200/40 rounded-full blur-3xl pointer-events-none animate-glow"></div>
+<div class="absolute bottom-10 right-10 w-80 h-80 bg-purple-200/40 rounded-full blur-3xl pointer-events-none animate-glow" style="animation-delay: 2s;"></div>
+
+<main class="glass-card w-full max-w-xl p-8 sm:p-12 text-center relative z-10 mx-4">
+
+    <div class="inline-block mb-6 px-4 py-1.5 bg-[#ffecf3] text-[#c04c82] rounded-full text-xs font-bold tracking-widest uppercase border border-[#fbd5e4] shadow-sm">
+        ✨ Моя сторінка ✨
+    </div>
+
+    <h1 class="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#4a2e3f] mb-4">
+        Анастасія <br><span class="text-[#d45c91] italic font-normal">Лупашина</span>
+    </h1>
+
+    <div class="w-24 h-1 bg-gradient-to-r from-pink-300 via-purple-300 to-pink-300 mx-auto rounded-full my-6"></div>
+
+    <div class="flex items-center justify-center gap-2 mb-8 text-[#755567] font-medium text-lg">
+        <span class="px-3 py-1 bg-pink-50 text-[#db2777] rounded-xl border border-pink-100 text-sm font-semibold">Група ІПЗм-26-1</span>
+    </div>
+
+    <button onclick="triggerGreeting()" class="btn-blush text-white px-8 py-3.5 rounded-2xl font-semibold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 mx-auto w-full sm:w-auto">
+        <span>💖 Привітатися</span>
+    </button>
+
+</main>
+
+<div id="message-modal" class="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border border-pink-100 transform scale-95 transition-transform duration-300" id="modal-content">
+        <div class="w-16 h-16 bg-pink-100 text-[#d45c91] rounded-full flex items-center justify-center text-3xl mx-auto mb-4">🌸</div>
+        <h3 class="font-playfair text-2xl font-bold text-[#583649] mb-2">Привіт від Анастасії!</h3>
+        <p class="text-gray-600 text-sm mb-6 leading-relaxed">Дякую, що завітали на мою сторінку! Бажаю вам чудового та натхненного дня!</p>
+        <button onclick="closeModal()" class="btn-blush text-white px-6 py-2.5 rounded-xl font-medium text-sm w-full">Чудово!</button>
+    </div>
+</div>
+
+<script>
+    function triggerGreeting() {
+        const modal = document.getElementById('message-modal');
+        const content = document.getElementById('modal-content');
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+        }, 10);
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('message-modal');
+        const content = document.getElementById('modal-content');
+        modal.classList.add('opacity-0');
+        content.classList.remove('scale-100');
+        content.classList.add('scale-95');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300);
+    }
+</script>
+</body>
+</html>
